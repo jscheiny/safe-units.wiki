@@ -1,4 +1,4 @@
-The `Measure` class provides the core of the functionality of Safe Units. A `Measure` is a value associated with a unit (e.g. 5 meters, 10 seconds). A `Measure` may be given a symbol to indicate that it itself represent some unit (e.g. 0.3048 meters might be given the symbol "ft").
+The `Measure` class provides the core of the functionality of Safe Units. A `Measure` is a value associated with a unit (e.g. 5 meters, 10 seconds). A `Measure` may be given a symbol to indicate that it itself represent some unit (e.g. 0.3048 meters might be given the symbol "ft"). Measures are immutable and any operation on a measure returns a new measure.
 
 **Note:** The `Measure` class provides functionality for manipulating units with values represented by the JavaScript `number` type. For different numeric types see [Generic Measures](Generic-Measures).
 
@@ -47,18 +47,33 @@ Used to construct measures from raw units when more explicit unit manipulation i
 ### `Measure.dimension`
 
 ```ts
-Measure.dimension<Dim extends string>(dim: Dim, symbol?: string): Measure<{ [D in Dim]: 1 }>;
+Measure.dimension<Dim extends string>(dim: Dim, symbol?: string): Measure<...>
 ```
 
 Constructs a dimension of a unit system along with a base unit for that dimension. For more information see [Defining Quantities](Defining-Quantities).
 
 ## Operations
 
+### `negate`
+
+```ts
+negate(this: Measure<U>): Measure<U>
+```
+
+Returns a new measure containing the negative value of the original.
+
+*Examples:*
+
+```ts
+const pos = Measure.of(30, meters);
+const neg = pos.negate(); // -30 m
+```
+
 ### `plus`/`minus`
 
 ```ts
-plus(this: Measure<U>, other: Measure<U>): Measure<U>;
-minus(this: Measure<U>, other: Measure<U>): Measure<U>;
+plus(this: Measure<U>, other: Measure<U>): Measure<U>
+minus(this: Measure<U>, other: Measure<U>): Measure<U>
 ```
 
 Adds or subtracts a value from the measure and returns a new measure with the result. Only measures of the same unit may be added or subtracted.
@@ -81,9 +96,9 @@ const bad = d1.plus(t1); // ERROR
 ### `times`/`over`/`per`
 
 ```ts
-times<V>(this: Measure<U>, other: Measure<V>): Measure<...>;
-over<V>(this: Measure<U>, other: Measure<V>): Measure<...>;
-per<V>(this: Measure<U>, other: Measure<V>): Measure<...>;
+times<V>(this: Measure<U>, other: Measure<V>): Measure<...>
+over<V>(this: Measure<U>, other: Measure<V>): Measure<...>
+per<V>(this: Measure<U>, other: Measure<V>): Measure<...>
 ```
 
 Multiplies or divides two measures together and returns a new measure and result. Both `over` and `per` are aliases for division and do the same thing. The resulting unit is computed at compile time to be the result of multiplying or dividing those units together.
@@ -98,6 +113,66 @@ const quotient1 = dist.over(time); // 3 m/s
 const mass = Measure.of(10, kilograms);
 const acceleration = Measure.of(50, meters.per(seconds.squared()));
 
-const force: Force = mass.times(acceleration); // Works! The result of mass times acceleration is force
-const bad: Pressure = mass.times(acceleration); // ERROR: A measure of force cannot be assigned to a measure of Pressure
+// Works! The result of mass times acceleration is force
+const force: Force = mass.times(acceleration);
+
+// ERROR: A measure of force cannot be assigned to a measure of pressure
+const bad: Pressure = mass.times(acceleration);
 ```
+
+### `scale`
+
+```ts
+scale(this: Measure<U>, value: number | Measure<{}>): Measure<U>
+```
+
+A convenience method for multiplying a measure by a dimensionless value.
+
+```ts
+const t = Measure.of(10, seconds);
+const three = Measure.dimensionless(3);
+
+const doubled = t.scale(2); // 20 s
+const tripled = t.scale(three); // 30 s
+```
+
+### `inverse`/`reciprocal`
+
+```ts
+inverse(this: Measure<U>): Measure<...>
+reciprocal(this: Measure<U>): Measure<...>
+```
+
+Computes the reciprocal of the value and unit of the measure. The methods are identical.
+
+*Examples:*
+
+```ts
+const freq: Frequency = Measure.of(30, hertz); // 30 1/s
+
+const cycle: Time = freq.inverse(); // 1/30 s
+```
+
+### `pow`/`squared`/`cubed`
+
+```ts
+pow(this: Measure<U>, exponent: Exponent): Measure<...>
+squared(this: Measure<U>): Measure<...>
+cubed(this: Measure<U>): Measure<...>
+```
+
+The first method, `pow` raises a measures value and unit to a given exponent (within a limited range). The remaining methods, `squared` and `cubed` convenience methods for `measure.pow(2)` and `measure.pow(3)` respectively.
+
+*Examples:*
+
+```ts
+const side = Measure.of(10, meters);
+
+const area: Area = side.squared(); // 100 m^2
+const volume: Volume = side.cubed(); // 1000 m^3
+
+const s: Length = volume.pow(-3); // 10 m
+```
+
+###
+
