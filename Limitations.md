@@ -4,7 +4,7 @@ In the research I've conducted for this library I cannot find any instances in w
 
 The result of this limitation is that certain operations may feel somewhat expectedly. With any luck, these should never occur in practice, but just in case, here's a list of what can fail:
 
-## Multiplication / Division
+# Multiplication / Division
 
 If two units will multiply or divide together to create an exponent out of range a compile error will occur. This will fail at compile time by marking the argument as invalid.
 
@@ -17,7 +17,7 @@ const quotient = a.over(b); // Error, since the result would have unit m^-6
 //                      ~
 ```
 
-## Exponentiation
+# Exponentiation
 
 The `squared` and `cubed` methods of measure will fail when applied to measures that would create invalid results. This will fail at compile time because for measures which are cannot be squared or cubed these methods will have type `never`
 
@@ -37,7 +37,7 @@ const s = m.toString() // Error, m is of type never so this is not allowed
 //          ~~~~~~~~ 
 ```
 
-## Roots
+# Roots
 
 Using `SafeMath` to take square and cube roots of measures will fail when those would result in fractional exponents (exponents must be integers). These will fail at compile time by marking the argument as invalid.
 
