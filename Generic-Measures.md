@@ -1,6 +1,6 @@
 The default Safe Units `Measure` class is specifically designed around using measures where the underlying values are represented by the JavaScript `number` type. However, it wouldn't be unreasonable to want measures where the values have different requirements. For example, one might want measures with arbitrary precision or measures on the rational numbers. Creating such a measure class can be accomplished by using the `createMeasureType` function.
 
-## Example
+# Example
 
 Suppose we have our own number type:
 
@@ -41,7 +41,7 @@ const WrappedMeasure = createMeasureType({
 
 We can then use this class just as we would use `Measure`, except anywhere we'd expect a `number` we now expect a `WrappedNumber`.
 
-### Breakdown
+## Breakdown
 
 Let's deconstruct this example to explain what's going on. First we start with this type definition:
 
@@ -61,6 +61,6 @@ After we've defined the type of `WrappedMeasure` we now define the class itself 
 - `one`: A function with no arguments that simply returns the 1 value or multiplicative identity of your number system. This is used for the `inverse()`/`reciprocal()` method of `GenericMeasure` which requires computing 1/x.
 - `pow`: This function is slightly different from the rest of the arithmetic operations in that it doesn't take to values of type `N`, instead its signature is: `pow: (base: N, power: Exponent) => N` where `Exponent` is the union of `-5 | -4 | ... | 4 | 5`. This is due to the computational limitations of the library that we need to be specific in the kinds of exponents we can handle.
 
-### Usage
+##  Usage
 
 The returned `WrappedMeasure` now behaves just like `Measure` does except in the domain of wrapped numbers. This means we can call `WrappedMeasure.dimension` or `WrappedMeasure.of` just as expected. It's important to note that the provided quantities and units (`Length`, `Time`, `meters`, `seconds`, etc) will need to be redefined for other measure types as these types are all specific to `number`s.
