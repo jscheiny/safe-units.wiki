@@ -8,7 +8,7 @@ function computeAcceleration(speed: Velocity, time: Time): Acceleration {
 }
 ```
 
-## Dimensions and Base Units
+# Dimensions and Base Units
 
 A **dimension** is the basis of a unit system. Units are composed of multiplying together multiple dimensions. For example, in the SI unit system there are the following dimensions, each corresponding to a base unit of the system
 
@@ -49,7 +49,7 @@ const Time = seconds;
 ```
 Finally, we create a value for the quantity. This is very useful for expressively deriving more quantities from this base unit as can be seen below.
 
-## Derived Quantities
+# Derived Quantities
 
 Now that we have a set of base units and dimensions, we can derive more interesting quantities by using the quantity values we defined just above. Let's create velocity and acceleration quantities:
 
