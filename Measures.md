@@ -9,7 +9,9 @@ The `Measure` class provides the core of the functionality of Safe Units. A `Mea
 Measure.of<U>(value: number, quantity: Measure<U>, symbol?: string): Measure<U>
 ```
 
-Creates a measure that is a scalar multiple of a given measure. An optional symbol maybe provided to name the resulting measure. Examples:
+Creates a measure that is a scalar multiple of a given measure. An optional symbol maybe provided to name the resulting measure. 
+
+*Examples:*
 
 ```ts
 const d1 = Measure.of(30, meters);
@@ -25,6 +27,8 @@ Measure.dimensionless(value: number): Measure<{}>
 ```
 
 Creates a dimensionless measure value.
+
+*Examples:*
 
 ```ts
 const scalar = Measure.dimensionless(2);
@@ -48,10 +52,52 @@ Measure.dimension<Dim extends string>(dim: Dim, symbol?: string): Measure<{ [D i
 
 Constructs a dimension of a unit system along with a base unit for that dimension. For more information see [Defining Quantities](Defining-Quantities).
 
-## Arithmetic
+## Operations
 
-## Comparison
+### `plus`/`minus`
 
+```ts
+plus(this: Measure<U>, other: Measure<U>): Measure<U>;
+minus(this: Measure<U>, other: Measure<U>): Measure<U>;
+```
 
+Adds or subtracts a value from the measure and returns a new measure with the result. Only measures of the same unit may be added or subtracted.
 
-## Formatting
+*Examples:*
+
+```ts
+const d1 = Measure.of(30, meters);
+const d2 = Measure.of(10, meters);
+const d3 = Measure.of(100, feet);
+const t1 = Measure.of(2, minutes);
+
+const sum = d1.plus(d2); // 40 m
+const diff = d1.minus(d2); // 20 m
+
+const good = d1.plus(d3); // Fine because both are lengths
+const bad = d1.plus(t1); // ERROR
+```
+
+### `times`/`over`/`per`
+
+```ts
+times<V>(this: Measure<U>, other: Measure<V>): Measure<...>;
+over<V>(this: Measure<U>, other: Measure<V>): Measure<...>;
+per<V>(this: Measure<U>, other: Measure<V>): Measure<...>;
+```
+
+Multiplies or divides two measures together and returns a new measure and result. Both `over` and `per` are aliases for division and do the same thing. The resulting unit is computed at compile time to be the result of multiplying or dividing those units together.
+
+```ts
+const dist = Measure.of(30, meters);
+const time = Measure.of(10, seconds);
+
+const product1 = dist.times(time); // 300 m*s
+const quotient1 = dist.over(time); // 3 m/s
+
+const mass = Measure.of(10, kilograms);
+const acceleration = Measure.of(50, meters.per(seconds.squared()));
+
+const force: Force = mass.times(acceleration); // Works! The result of mass times acceleration is force
+const bad: Pressure = mass.times(acceleration); // ERROR: A measure of force cannot be assigned to a measure of Pressure
+```
