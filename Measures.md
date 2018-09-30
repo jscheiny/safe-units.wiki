@@ -69,7 +69,7 @@ const pos = Measure.of(30, meters);
 const neg = pos.negate(); // -30 m
 ```
 
-### `plus`/`minus`
+### `plus` / `minus`
 
 ```ts
 plus(this: Measure<U>, other: Measure<U>): Measure<U>
@@ -93,7 +93,7 @@ const good = d1.plus(d3); // Fine because both are lengths
 const bad = d1.plus(t1); // ERROR
 ```
 
-### `times`/`over`/`per`
+### `times` / `over` / `per`
 
 ```ts
 times<V>(this: Measure<U>, other: Measure<V>): Measure<...>
@@ -136,7 +136,7 @@ const doubled = t.scale(2); // 20 s
 const tripled = t.scale(three); // 30 s
 ```
 
-### `inverse`/`reciprocal`
+### `inverse` / `reciprocal`
 
 ```ts
 inverse(this: Measure<U>): Measure<...>
@@ -153,7 +153,7 @@ const freq: Frequency = Measure.of(30, hertz); // 30 1/s
 const cycle: Time = freq.inverse(); // 1/30 s
 ```
 
-### `pow`/`squared`/`cubed`
+### `pow` / `squared` / `cubed`
 
 ```ts
 pow(this: Measure<U>, exponent: Exponent): Measure<...>
@@ -174,5 +174,57 @@ const volume: Volume = side.cubed(); // 1000 m^3
 const s: Length = volume.pow(-3); // 10 m
 ```
 
-###
+### Comparisons
+
+```ts
+isLessThan(this: Measure<U>, other: Measure<U>): boolean;
+isLessThanOrEqualTo(this: Measure<U>, other: Measure<U>): boolean;
+isEqualTo(this: Measure<U>, other: Measure<U>): boolean;
+isNotEqualTo(this: Measure<U>, other: Measure<U>): boolean;
+isGreaterThanOrEqualTo(this: Measure<U>, other: Measure<U>): boolean;
+isGreaterThan(this: Measure<U>, other: Measure<U>): boolean;
+```
+
+Comparison methods between two measures. Measures are only comparable if they are of the same unit.
+
+*Examples:*
+
+```ts
+const t1 = Measure.of(30, minutes);
+const t2 = Measure.of(0.25, hours);
+const d1 = Measure.of(10, meters);
+
+t1.isGreaterThan(t2); // true and valid since both are times
+t1.isEqualTo(d1) // ERROR
+```
+
+### Symbols / `withSymbol`
+
+```
+withSymbol(this: Measure<U>, symbol: String): Measure<U>;
+```
+
+Duplicates the current measure and gives it a symbol. Symbols are specific to an instance of a measure, performing operations on that measure will not pass along any symbols to the resulting measures. Calling `m.withSymbol(s)` is equivalent to calling `Measure.of(1, m, s)`. The symbol of a measure can be seen by accessing the readonly `symbol` field.
+
+```ts
+const squareMeters = meters.squared().withSymbol("sq. m");
+
+console.log(squareMeters.symbol); // sq. m
+
+// All of the following lose the symbol from squareMeters:
+const r1 = squareMeters.scale(2);
+const r2 = Measure.of(10, squareMeters);
+const r3 = squareMeters.over(meters);
+```
+
+Symbols are used in the converting other measures into strings as can be seen below.
+
+### Formatting
+
+```ts
+toString(this: Measure<U>): string;
+in(this: Measure<U>, unit: Measure<U>): string;
+```
+
+The first method, `toString`, creates a string version of the unit, ignoring any symbol information on that measure. The second method, `in`, will format a given unit as if its given in units of the second measure, assuming the second measure has a symbol. If not, this is equivalent to calling `toString()`.
 
