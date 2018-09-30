@@ -2,9 +2,9 @@ The `Measure` class provides the core of the functionality of Safe Units. A `Mea
 
 **Note:** The `Measure` class provides functionality for manipulating units with values represented by the JavaScript `number` type. For different numeric types see [Generic Measures](Generic-Measures).
 
-## Construction
+# Construction
 
-### `Measure.of`
+## `Measure.of`
 ```ts
 Measure.of<U>(value: number, quantity: Measure<U>, symbol?: string): Measure<U>
 ```
@@ -20,7 +20,7 @@ const d2 = Measure.of(10, feet);
 const minutes = Measure.of(60, seconds, "min");
 ```
 
-### `Measure.dimensionless`
+## `Measure.dimensionless`
 
 ```ts
 Measure.dimensionless(value: number): Measure<{}>
@@ -36,7 +36,7 @@ const distance = Measure.of(20, meters);
 const doubled = distance.times(scalar); // 40 m
 ```
 
-### `Measure.unsafeConstruct`
+## `Measure.unsafeConstruct`
 
 ```ts
 Measure.unsafeConstruct<U>(value: N, unit: UnitWithSymbols<U>, symbol?: string): Measure<U>;
@@ -44,7 +44,7 @@ Measure.unsafeConstruct<U>(value: N, unit: UnitWithSymbols<U>, symbol?: string):
 
 Used to construct measures from raw units when more explicit unit manipulation is required, should be avoided when possible.
 
-### `Measure.dimension`
+## `Measure.dimension`
 
 ```ts
 Measure.dimension<Dim extends string>(dim: Dim, symbol?: string): Measure<...>
@@ -52,9 +52,9 @@ Measure.dimension<Dim extends string>(dim: Dim, symbol?: string): Measure<...>
 
 Constructs a dimension of a unit system along with a base unit for that dimension. For more information see [Defining Quantities](Defining-Quantities).
 
-## Operations
+# Operations
 
-### `negate`
+## `negate`
 
 ```ts
 negate(this: Measure<U>): Measure<U>
@@ -69,7 +69,7 @@ const pos = Measure.of(30, meters);
 const neg = pos.negate(); // -30 m
 ```
 
-### `plus` / `minus`
+## `plus` / `minus`
 
 ```ts
 plus(this: Measure<U>, other: Measure<U>): Measure<U>
@@ -93,7 +93,7 @@ const good = d1.plus(d3); // Fine because both are lengths
 const bad = d1.plus(t1); // ERROR
 ```
 
-### `times` / `over` / `per`
+## `times` / `over` / `per`
 
 ```ts
 times<V>(this: Measure<U>, other: Measure<V>): Measure<...>
@@ -120,7 +120,9 @@ const force: Force = mass.times(acceleration);
 const bad: Pressure = mass.times(acceleration);
 ```
 
-### `scale`
+**Note:** There are limitations on what measures you may multiply and divide. See [Limitations](Limitations).
+
+## `scale`
 
 ```ts
 scale(this: Measure<U>, value: number | Measure<{}>): Measure<U>
@@ -136,7 +138,7 @@ const doubled = t.scale(2); // 20 s
 const tripled = t.scale(three); // 30 s
 ```
 
-### `inverse` / `reciprocal`
+## `inverse` / `reciprocal`
 
 ```ts
 inverse(this: Measure<U>): Measure<...>
@@ -153,15 +155,18 @@ const freq: Frequency = Measure.of(30, hertz); // 30 1/s
 const cycle: Time = freq.inverse(); // 1/30 s
 ```
 
-### `pow` / `squared` / `cubed`
+## Exponentiation
 
 ```ts
 pow(this: Measure<U>, exponent: Exponent): Measure<...>
 squared(this: Measure<U>): Measure<...>
 cubed(this: Measure<U>): Measure<...>
+
+square(measure: Measure<U>): Measure<...>
+cubic(measure: Measure<U>): Measure<...>
 ```
 
-The first method, `pow` raises a measures value and unit to a given exponent (within a limited range). The remaining methods, `squared` and `cubed` convenience methods for `measure.pow(2)` and `measure.pow(3)` respectively.
+The first method, `pow` raises a measures value and unit to a given exponent (within a limited range). The next two methods, `squared` and `cubed` convenience methods for `measure.pow(2)` and `measure.pow(3)` respectively. The final to functions `square` and `cubic` are free functions provided for expressiveness.
 
 *Examples:*
 
@@ -172,9 +177,14 @@ const area: Area = side.squared(); // 100 m^2
 const volume: Volume = side.cubed(); // 1000 m^3
 
 const s: Length = volume.pow(-3); // 10 m
+
+const squareMeters = square(meters);
+const cubicInches = cubic(inches);
 ```
 
-### Comparisons
+**Note:** There are limitations on what measures you may exponentiate. See [Limitations](Limitations).
+
+## Comparisons
 
 ```ts
 isLessThan(this: Measure<U>, other: Measure<U>): boolean;
@@ -198,7 +208,7 @@ t1.isGreaterThan(t2); // true and valid since both are times
 t1.isEqualTo(d1) // ERROR
 ```
 
-### Symbols / `withSymbol`
+## Symbols / `withSymbol`
 
 ```
 withSymbol(this: Measure<U>, symbol: String): Measure<U>;
@@ -219,7 +229,7 @@ const r3 = squareMeters.over(meters);
 
 Symbols are used in the converting other measures into strings as can be seen below.
 
-### Formatting
+## Formatting
 
 ```ts
 toString(this: Measure<U>): string;
@@ -242,7 +252,7 @@ console.log(force.toString()); // 30 kg * m * s^-2
 console.log(force.in(newtons)); // 30 N
 ```
 
-### `unsafeMap`
+## `unsafeMap`
 
 ```ts
 unsafeMap(this: Measure<U>, fn: (value: number) => number): Measure<U>
