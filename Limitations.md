@@ -36,3 +36,14 @@ const m = Measure.of(30, meters.squared()).pow(4);
 const s = m.toString() // Error, m is of type never so this is not allowed
 //          ~~~~~~~~ 
 ```
+
+## Roots
+
+Using `SafeMath` to take square and cube roots of measures will fail when those would result in fractional exponents (exponents must be integers). These will fail at compile time by marking the argument as invalid.
+
+```ts
+const value = Measure.of(30, meters);
+SafeMath.sqrt(value); // Error, since the result would have unit m^(1/2)
+//            ~~~~~
+SafeMath.cbrt(value); // Error, since the result would have unit m^(1/3)
+//            ~~~~~
