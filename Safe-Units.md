@@ -1,1 +1,0 @@
-Safe Units is a library using units of measurement in TypeScript in a typesafe manner.
