@@ -228,3 +228,16 @@ in(this: Measure<U>, unit: Measure<U>): string;
 
 The first method, `toString`, creates a string version of the unit, ignoring any symbol information on that measure. The second method, `in`, will format a given unit as if its given in units of the second measure, assuming the second measure has a symbol. If not, this is equivalent to calling `toString()`.
 
+*Examples:*
+
+```ts
+const kilometers = Measure.of(1000, meters, "km"); // Or: Measure.of(1000, meters).withSymbol("km")
+
+const distance = Measure.of(5, kilometers);
+console.log(distance.toString()); // 5000 m
+console.log(distance.in(kilometers)); // 5 km
+
+const force = Measure.of(30, newtons);
+console.log(force.toString()); // 30 kg * m * s^-2
+console.log(force.in(newtons)); // 30 N
+```
