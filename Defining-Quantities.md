@@ -10,7 +10,7 @@ function computeAcceleration(speed: Velocity, time: Time): Acceleration {
 
 ## Dimensions and Base Units
 
-A **dimension** is the basis of a unit system. Units are composed of multiplying together multiple dimensions. For example, in the SI unit system we have the following dimensions, each corresponding to a base unit of the unit system
+A **dimension** is the basis of a unit system. Units are composed of multiplying together multiple dimensions. For example, in the SI unit system there are the following dimensions, each corresponding to a base unit of the system
 
 - Length - meters (m)
 - Mass - kilograms (kg)
