@@ -241,3 +241,22 @@ const force = Measure.of(30, newtons);
 console.log(force.toString()); // 30 kg * m * s^-2
 console.log(force.in(newtons)); // 30 N
 ```
+
+### `unsafeMap`
+
+```ts
+unsafeMap(this: Measure<U>, fn: (value: number) => number): Measure<U>
+```
+
+Performs a mapping on the value of a measure without affecting the unit of the measure. This is for conveniently implementing certain mathematical functions on measures that don't change the unit. This should be avoided when possible.
+
+*Examples:*
+
+```ts
+function abs<U extends Unit>(measure: Measure<U>) {
+   return measure.unsafeMap(Math.abs);
+}
+
+const neg = Measure.of(-30, meters);
+const pos = abs(neg); // 30 m
+```
