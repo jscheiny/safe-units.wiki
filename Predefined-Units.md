@@ -1,0 +1,1 @@
+Safe Units comes with a predefined unit system along with an extensive set of units. Usage of the built-in unit system is not required to use this library and users may implement their own [unit system](Defining-Quantities)
