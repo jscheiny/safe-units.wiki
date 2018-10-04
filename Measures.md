@@ -161,12 +161,9 @@ const cycle: Time = freq.inverse(); // 1/30 s
 pow(this: Measure<U>, exponent: Exponent): Measure<...>
 squared(this: Measure<U>): Measure<...>
 cubed(this: Measure<U>): Measure<...>
-
-square(measure: Measure<U>): Measure<...>
-cubic(measure: Measure<U>): Measure<...>
 ```
 
-The first method, `pow` raises a measures value and unit to a given exponent (within a limited range). The next two methods, `squared` and `cubed` convenience methods for `measure.pow(2)` and `measure.pow(3)` respectively. The final to functions `square` and `cubic` are free functions provided for expressiveness.
+The first method, `pow` raises a measures value and unit to a given exponent (within a limited range). The last two methods, `squared` and `cubed` convenience methods for `measure.pow(2)` and `measure.pow(3)` respectively.
 
 *Examples:*
 
@@ -177,9 +174,6 @@ const area: Area = side.squared(); // 100 m^2
 const volume: Volume = side.cubed(); // 1000 m^3
 
 const s: Length = volume.pow(-3); // 10 m
-
-const squareMeters = square(meters);
-const cubicInches = cubic(inches);
 ```
 
 **Note:** There are limitations on what measures you may exponentiate. See [Limitations](Limitations).
