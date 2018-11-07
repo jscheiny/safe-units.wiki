@@ -57,7 +57,7 @@ Constructs a dimension of a unit system along with a base unit for that dimensio
 ## `negate`
 
 ```ts
-negate(this: Measure<U>): Measure<U>
+Measure<U>.negate(): Measure<U>
 ```
 
 Returns a new measure containing the negative value of the original.
@@ -72,8 +72,8 @@ const neg = pos.negate(); // -30 m
 ## `plus` / `minus`
 
 ```ts
-plus(this: Measure<U>, other: Measure<U>): Measure<U>
-minus(this: Measure<U>, other: Measure<U>): Measure<U>
+Measure<U>.plus(other: Measure<U>): Measure<U>
+Measure<U>.minus(other: Measure<U>): Measure<U>
 ```
 
 Adds or subtracts a value from the measure and returns a new measure with the result. Only measures of the same unit may be added or subtracted.
@@ -96,9 +96,9 @@ const bad = d1.plus(t1); // ERROR
 ## `times` / `over` / `per`
 
 ```ts
-times<V>(this: Measure<U>, other: Measure<V>): Measure<...>
-over<V>(this: Measure<U>, other: Measure<V>): Measure<...>
-per<V>(this: Measure<U>, other: Measure<V>): Measure<...>
+Measure<U>.times<V>(other: Measure<V>): Measure<...>
+Measure<U>.over<V>(other: Measure<V>): Measure<...>
+Measure<U>.per<V>(other: Measure<V>): Measure<...>
 ```
 
 Multiplies or divides two measures together and returns a new measure and result. Both `over` and `per` are aliases for division and do the same thing. The resulting unit is computed at compile time to be the result of multiplying or dividing those units together.
@@ -125,7 +125,7 @@ const bad: Pressure = mass.times(acceleration);
 ## `scale`
 
 ```ts
-scale(this: Measure<U>, value: number | Measure<{}>): Measure<U>
+Measure<U>.scale(value: number | Measure<{}>): Measure<U>
 ```
 
 A convenience method for multiplying a measure by a dimensionless value.
@@ -141,8 +141,8 @@ const tripled = t.scale(three); // 30 s
 ## `inverse` / `reciprocal`
 
 ```ts
-inverse(this: Measure<U>): Measure<...>
-reciprocal(this: Measure<U>): Measure<...>
+Measure<U>.inverse(): Measure<...>
+Measure<U>.reciprocal(): Measure<...>
 ```
 
 Computes the reciprocal of the value and unit of the measure. The methods are identical.
@@ -158,9 +158,9 @@ const cycle: Time = freq.inverse(); // 1/30 s
 ## `pow` / `squared` / `cubed`
 
 ```ts
-pow(this: Measure<U>, exponent: Exponent): Measure<...>
-squared(this: Measure<U>): Measure<...>
-cubed(this: Measure<U>): Measure<...>
+Measure<U>.pow(exponent: Exponent): Measure<...>
+Measure<U>.squared(): Measure<...>
+Measure<U>.cubed(): Measure<...>
 ```
 
 The first method, `pow` raises a measures value and unit to a given exponent (within a limited range). The last two methods, `squared` and `cubed` convenience methods for `measure.pow(2)` and `measure.pow(3)` respectively.
@@ -181,12 +181,12 @@ const s: Length = volume.pow(-3); // 10 m
 ## Comparisons
 
 ```ts
-isLessThan(this: Measure<U>, other: Measure<U>): boolean;
-isLessThanOrEqualTo(this: Measure<U>, other: Measure<U>): boolean;
-isEqualTo(this: Measure<U>, other: Measure<U>): boolean;
-isNotEqualTo(this: Measure<U>, other: Measure<U>): boolean;
-isGreaterThanOrEqualTo(this: Measure<U>, other: Measure<U>): boolean;
-isGreaterThan(this: Measure<U>, other: Measure<U>): boolean;
+Measure<U>.isLessThan(other: Measure<U>): boolean;
+Measure<U>.isLessThanOrEqualTo(other: Measure<U>): boolean;
+Measure<U>.isEqualTo(other: Measure<U>): boolean;
+Measure<U>.isNotEqualTo(other: Measure<U>): boolean;
+Measure<U>.isGreaterThanOrEqualTo(other: Measure<U>): boolean;
+Measure<U>.isGreaterThan(other: Measure<U>): boolean;
 ```
 
 Comparison methods between two measures. Measures are only comparable if they are of the same unit.
@@ -204,8 +204,8 @@ t1.isEqualTo(d1) // ERROR
 
 ## Symbols / `withSymbol`
 
-```
-withSymbol(this: Measure<U>, symbol: String): Measure<U>;
+```ts
+Measure<U>.withSymbol(symbol: String): Measure<U>;
 ```
 
 Duplicates the current measure and gives it a symbol. Symbols are specific to an instance of a measure, performing operations on that measure will not pass along any symbols to the resulting measures. Calling `m.withSymbol(s)` is equivalent to calling `Measure.of(1, m, s)`. The symbol of a measure can be seen by accessing the readonly `symbol` field.
@@ -226,8 +226,8 @@ Symbols are used in the converting other measures into strings as can be seen be
 ## Formatting
 
 ```ts
-toString(this: Measure<U>): string;
-in(this: Measure<U>, unit: Measure<U>): string;
+Measure<U>.toString(): string;
+Measure<U>.in(unit: Measure<U>): string;
 ```
 
 The first method, `toString`, creates a string version of the unit, ignoring any symbol information on that measure. The second method, `in`, will format a given unit as if its given in units of the second measure, assuming the second measure has a symbol. If not, this is equivalent to calling `toString()`.
@@ -249,7 +249,7 @@ console.log(force.in(newtons)); // 30 N
 ## `unsafeMap`
 
 ```ts
-unsafeMap(this: Measure<U>, fn: (value: number) => number): Measure<U>
+Measure<U>.unsafeMap(fn: (value: number) => number): Measure<U>
 ```
 
 Performs a mapping on the value of a measure without affecting the unit of the measure. This is for conveniently implementing certain mathematical functions on measures that don't change the unit. This should be avoided when possible.
