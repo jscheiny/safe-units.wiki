@@ -264,3 +264,22 @@ function abs<U extends Unit>(measure: Measure<U>) {
 const neg = Measure.of(-30, meters);
 const pos = abs(neg); // 30 m
 ```
+
+# Representation
+
+A `Measure` represents a value in terms its most basic units. For example, consider we build up a unit system for currency as follows:
+
+```ts
+const dollars = Measure.dimension("currency", "$");
+type Currency = typeof dollars;
+
+const pounds: Currency = Measure.of(1.31, dollars, "£");
+```
+
+Then when deriving values from `pounds`, the underlying values are still represented as dollars:
+
+```ts
+const value = Measure.of(10, pounds); // 13.1 dollars
+```
+
+In this way, we never actually have to perform unit conversions since, under the hood, all measures with the same dimension are always represented with the same units.
