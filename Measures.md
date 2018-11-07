@@ -288,7 +288,7 @@ const elapsed: Time = Measure.of(1, minutes);    // 60 seconds
 const rate: CashFlowRate = profit.per(elapsed);  // 1.31 dollars / second
 ```
 
-In this way, we never actually have to perform unit conversions since, under the hood, all measures with the same dimension are always represented with the same units. We can represent these values using any unit we want with the `in` method:
+In this way, we never actually have to perform unit conversions since, under the hood, all measures with the same dimension are always represented with the same units. We can format these values using any unit we want with the `in` method:
 
 ```ts
 const poundsPerSecond: CashFlowRate = pounds.per(seconds).withSymbol("£/s");
