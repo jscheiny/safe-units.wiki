@@ -271,7 +271,11 @@ A `Measure` represents a value in terms its most basic units. For example, consi
 
 ```ts
 const dollars = Measure.dimension("currency", "$");
+const Currency = dollars;
 type Currency = typeof dollars;
+
+const CashFlowRate = Currency.over(Time);
+type CashFlowRate = typeof CashFlowRate;
 
 const pounds: Currency = Measure.of(1.31, dollars, "£");
 ```
@@ -279,7 +283,17 @@ const pounds: Currency = Measure.of(1.31, dollars, "£");
 Then when deriving values from `pounds`, the underlying values are still represented as dollars:
 
 ```ts
-const value = Measure.of(10, pounds); // 13.1 dollars
+const profit: Currency = Measure.of(60, pounds); // 78.6 dollars
+const elapsed: Time = Measure.of(1, minutes);    // 60 seconds
+const rate: CashFlowRate = profit.per(elapsed);  // 1.31 dollars / second
 ```
 
-In this way, we never actually have to perform unit conversions since, under the hood, all measures with the same dimension are always represented with the same units.
+In this way, we never actually have to perform unit conversions since, under the hood, all measures with the same dimension are always represented with the same units. We can represent these values using any unit we want with the `in` method:
+
+```ts
+const poundsPerSecond: CashFlowRate = pounds.per(seconds).withSymbol("£/s");
+
+profit.in(pounds); // 60 £
+elapsed.in(minutes); // 1 min
+rate.in(poundsPerSecond); // 1 £/s
+``` 
