@@ -24,12 +24,12 @@ We can use the `Measure.dimension` static method to define base units for a give
 
 ```ts
 const meters = Measure.dimension("length", "m");
-type Length = typeof meters;
 const Length = meters;
+type Length = typeof meters;
 
 const seconds = Measure.dimension("time", "s");
-type Time = typeof seconds;
 const Time = seconds;
+type Time = typeof seconds;
 ```
 
 Let's break this down:
