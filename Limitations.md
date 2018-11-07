@@ -19,7 +19,7 @@ const quotient = a.over(b); // Error, since the result would have unit m^-6
 
 # Exponentiation
 
-The `squared` and `cubed` methods of measure will fail when applied to measures that would create invalid results. This will fail at compile time because for measures which are cannot be squared or cubed these methods will have type `never`
+The `squared` and `cubed` methods of measure will fail when applied to measures that would create invalid results. This will fail at compile time because for measures which cannot be squared or cubed these methods will have type `never`.
 
 ```ts
 const m = Measure.of(30, meters.cubed());
