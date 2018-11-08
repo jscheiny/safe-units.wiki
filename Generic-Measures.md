@@ -21,7 +21,6 @@ import { createMeasureType, GenericMeasure, Unit } from "safe-units";
 
 type WrappedMeasure<U extends Unit> = GenericMeasure<U, WrappedNumber>;
 const WrappedMeasure = createMeasureType({
-    guard: (value: any): value is WrappedNumber => value instanceof WrappedNumber,
     one: () => wrap(1),
     neg: x => wrap(-x),
     add: (x, y) => wrap(x.value + y.value),
@@ -29,12 +28,7 @@ const WrappedMeasure = createMeasureType({
     mult: (x, y) => wrap(x.value * y.value),
     div: (x, y) => wrap(x.value / y.value),
     pow: (x, y) => wrap(x.value ** y),
-    lt: (x, y) => x.value < y.value,
-    lte: (x, y) => x.value <= y.value,
-    eq: (x, y) => x.value === y.value,
-    neq: (x, y) => x.value !== y.value,
-    gte: (x, y) => x.value >= y.value,
-    gt: (x, y) => x.value > y.value,
+    compare: (x, y) => x - y,
     format: x => `${x}`,
 });
 ```
@@ -49,7 +43,7 @@ Let's deconstruct this example to explain what's going on. First we start with t
 type WrappedMeasure<U extends Unit> = GenericMeasure<U, WrappedNumber>;
 ```
 
-This line isn't strictly necessary, but it is often useful to have our `WrappedMeasure` available as a type. The next line `const WrappedMeasure = ...` only creates a value for wrapped measures. Having a type for the measure is useful for writing generic functions on wrapped measures. All this line does is bind the numeric type of `GenericMeasure`. Similarly, the `Measure` type has the following definition:
+This line isn't strictly necessary, but it is often useful to have our `WrappedMeasure` available as a type. The next line `const WrappedMeasure = ...` creates a value for wrapped measures. Having a type for the measure is useful for writing generic functions on wrapped measures. All this line does is bind the numeric type of `GenericMeasure`. Similarly, the `Measure` type has the following definition:
 
 ```ts
 type Measure<U extends Unit> = GenericMeasure<U, number>;
@@ -57,9 +51,9 @@ type Measure<U extends Unit> = GenericMeasure<U, number>;
 
 After we've defined the type of `WrappedMeasure` we now define the class itself by calling `createMeasureType`. This function takes an object which let's the generic measure type know how to perform operations on our numeric type. Note that for this simple example, we generally just unwrap the value, perform the arithmetic operation and then wrap it back up. Most of these operations should be self-explanatory, however some require some further explanation:
 
-- `guard`: This is a typeguard that allows us to know given any value, whether it is a numeric type in our domain. This is used for the `scale()` method of `GenericMeasure` that allows users to pass directly in a numeric type (without a unit). Note that in defining this we are required to specify the return type `value is N` where `N` is the numeric type.
 - `one`: A function with no arguments that simply returns the 1 value or multiplicative identity of your number system. This is used for the `inverse()`/`reciprocal()` method of `GenericMeasure` which requires computing 1/x.
 - `pow`: This function is slightly different from the rest of the arithmetic operations in that it doesn't take to values of type `N`, instead its signature is: `pow: (base: N, power: Exponent) => N` where `Exponent` is the union of `-5 | -4 | ... | 4 | 5`. This is due to the computational limitations of the library that we need to be specific in the kinds of exponents we can handle.
+- `compare`: A function that returns a negative `number` if its first argument is less than its second, a positive `number` if its first argument is greater than its second, and `0` if the arguments are equal.
 
 ##  Usage
 
