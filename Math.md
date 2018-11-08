@@ -23,7 +23,7 @@ Thef following functions operate on 1 or more arguments (note that at least one 
 The following functions will alter the unit of the result to match the operation performed:
 
 - `sqrt`
-- `cbrt
+- `cbrt`
 
 # Trigonometric functions
 
