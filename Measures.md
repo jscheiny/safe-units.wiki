@@ -101,15 +101,16 @@ const good = d1.plus(d3); // Fine because both are lengths
 const bad = d1.plus(t1); // ERROR
 ```
 
-## `times` / `over` / `per`
+## `times` / `over` / `per` / `div`
 
 ```ts
 Measure<U>.times<V>(other: Measure<V>): Measure<...>
 Measure<U>.over<V>(other: Measure<V>): Measure<...>
 Measure<U>.per<V>(other: Measure<V>): Measure<...>
+Measure<U>.div<V>(other: Measure<V>): Measure<...>
 ```
 
-Multiplies or divides two measures together and returns a new measure and result. Both `over` and `per` are aliases for division and do the same thing. The resulting unit is computed at compile time to be the result of multiplying or dividing those units together.
+Multiplies or divides two measures together and returns a new measure and result. Both `per and `over` are aliases of `div` and do the same thing. The resulting unit is computed at compile time to be the result of multiplying or dividing those units together.
 
 ```ts
 const dist = Measure.of(30, meters);
@@ -133,17 +134,14 @@ const bad: Pressure = mass.times(acceleration);
 ## `scale`
 
 ```ts
-Measure<U>.scale(value: number | Measure<{}>): Measure<U>
+Measure<U>.scale(value: number): Measure<U>
 ```
 
 A convenience method for multiplying a measure by a dimensionless value.
 
 ```ts
 const t = Measure.of(10, seconds);
-const three = Measure.dimensionless(3);
-
 const doubled = t.scale(2); // 20 s
-const tripled = t.scale(three); // 30 s
 ```
 
 ## `inverse` / `reciprocal`
