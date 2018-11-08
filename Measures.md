@@ -52,6 +52,14 @@ Measure.dimension<Dim extends string>(dim: Dim, symbol?: string): Measure<...>
 
 Constructs a dimension of a unit system along with a base unit for that dimension. For more information see [Defining Quantities](Defining-Quantities).
 
+## `Measure.isMeasure`
+
+```ts
+Measure.isMeasure(value: any): value is Measure<any>
+```
+
+Since `Measure` isn't technically a class, you can't check that a value is a measure by using `instanceof`. Instead, use this method to determine if a given value is a `Measure`.
+
 # Operations
 
 ## `negate`
