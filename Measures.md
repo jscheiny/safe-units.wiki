@@ -187,12 +187,12 @@ const s: Length = volume.pow(-3); // 10 m
 ## Comparisons
 
 ```ts
-Measure<U>.isLessThan(other: Measure<U>): boolean;
-Measure<U>.isLessThanOrEqualTo(other: Measure<U>): boolean;
-Measure<U>.isEqualTo(other: Measure<U>): boolean;
-Measure<U>.isNotEqualTo(other: Measure<U>): boolean;
-Measure<U>.isGreaterThanOrEqualTo(other: Measure<U>): boolean;
-Measure<U>.isGreaterThan(other: Measure<U>): boolean;
+Measure<U>.lt(other: Measure<U>): boolean;
+Measure<U>.lte(other: Measure<U>): boolean;
+Measure<U>.eq(other: Measure<U>): boolean;
+Measure<U>.neq(other: Measure<U>): boolean;
+Measure<U>.gte(other: Measure<U>): boolean;
+Measure<U>.gt(other: Measure<U>): boolean;
 ```
 
 Comparison methods between two measures. Measures are only comparable if they are of the same unit.
